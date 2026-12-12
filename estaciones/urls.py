@@ -1,6 +1,6 @@
 from django.urls import path
 from usuarios.views import login_view, registro_view
-from .views import (
+from .controllers import (
     EstacionListCreateView,
     EstacionDetailView,
     UnidadListCreateView,
@@ -8,10 +8,10 @@ from .views import (
 )
 
 urlpatterns = [
-    path('login/', login_view, name='api-login'),
-    path('registro/', registro_view, name='api-registro'),
-    path('estaciones/', EstacionListCreateView.as_view(), name='estacion-list-create'),
-    path('estaciones/<int:id>/', EstacionDetailView.as_view(), name='estacion-detail'),
-    path('unidades/', UnidadListCreateView.as_view(), name='unidad-list-create'),
-    path('unidades/<int:id>/', UnidadDetailView.as_view(), name='unidad-detail'),
+    path('usuarios/login/', login_view, name='login'),
+    path('usuarios/registro/', registro_view, name='registro'),
+    path('estaciones/', EstacionListCreateView.as_view(), name='estaciones-list-create'),
+    path('estaciones/<int:id>/', EstacionDetailView.as_view(), name='estaciones-detail'),
+    path('unidades/', UnidadListCreateView.as_view(), name='unidades-list-create'),
+    path('unidades/<int:id>/', UnidadDetailView.as_view(), name='unidades-detail'),
 ]

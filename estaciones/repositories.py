@@ -9,7 +9,7 @@ class EstacionRepository(IEstacionRepository):
         return Estacion.objects.filter(id=estacion_id).first()
 
     def crear(self, datos: dict, usuario):
-        return Estacion.objects.create(**datos, creado_por=usuario)
+        return Estacion.objects.create(**datos)
 
     def eliminar(self, estacion):
         estacion.delete()
@@ -24,7 +24,7 @@ class UnidadRepository(IUnidadRepository):
         return Unidad.objects.filter(id=unidad_id).first()
 
     def crear(self, datos: dict, usuario):
-        return Unidad.objects.create(**datos, creado_por=usuario)
+        return Unidad.objects.create(**datos)
 
     def eliminar(self, unidad):
         unidad.delete()

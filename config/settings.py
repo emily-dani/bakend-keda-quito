@@ -121,8 +121,9 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/minute',    # Máximo 10 intentos por minuto sin sesión (Login/Registro)
-        'user': '100/minute',   # Máximo 100 peticiones por minuto con sesión
+        'anon': '30/minute',    # Peticiones públicas (ver paradas/mapa)
+        'user': '100/minute',   # Peticiones con sesión iniciada
+        'login': '3/minute',    # Máximo 3 intentos por minuto en Login
     },
 }
 

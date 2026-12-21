@@ -5,6 +5,7 @@ from .permissions import EsAdminYDuenoOReadOnly
 from .serializers import EstacionSerializer, UnidadSerializer
 from .services import EstacionService, UnidadService
 
+
 class EstacionListCreateView(APIView):
     permission_classes = [EsAdminYDuenoOReadOnly]
 
@@ -22,8 +23,19 @@ class EstacionListCreateView(APIView):
                 return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+
 class EstacionDetailView(APIView):
     permission_classes = [EsAdminYDuenoOReadOnly]
+
+    def put(self, request, id):
+        estacion = EstacionService().repository.obtener_por_id(id)
+        if not estacion:
+            return Response({'error': 'Estación no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = EstacionSerializer(estacion, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, id):
         try:
@@ -33,6 +45,7 @@ class EstacionDetailView(APIView):
             return Response({'error': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except PermissionError as e:
             return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+
 
 class UnidadListCreateView(APIView):
     permission_classes = [EsAdminYDuenoOReadOnly]
@@ -48,8 +61,19 @@ class UnidadListCreateView(APIView):
             return Response(UnidadSerializer(unidad).data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+
 class UnidadDetailView(APIView):
     permission_classes = [EsAdminYDuenoOReadOnly]
+
+    def put(self, request, id):
+        unidad = UnidadService().repository.obtener_por_id(id)
+        if not unidad:
+            return Response({'error': 'Unidad no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = UnidadSerializer(unidad, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, id):
         try:

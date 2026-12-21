@@ -16,8 +16,6 @@ class EstacionService:
         estacion = self.repository.obtener_por_id(estacion_id)
         if not estacion:
             raise LookupError("Estación no encontrada.")
-        if estacion.creado_por and estacion.creado_por != usuario and not usuario.is_superuser:
-            raise PermissionError("Solo el dueño puede eliminar esta estación.")
         self.repository.eliminar(estacion)
 
 class UnidadService:
@@ -34,6 +32,4 @@ class UnidadService:
         unidad = self.repository.obtener_por_id(unidad_id)
         if not unidad:
             raise LookupError("Unidad no encontrada.")
-        if unidad.creado_por and unidad.creado_por != usuario and not usuario.is_superuser:
-            raise PermissionError("Solo el dueño puede eliminar esta unidad.")
         self.repository.eliminar(unidad)

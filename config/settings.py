@@ -31,9 +31,9 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'corsheaders',
     # Apps locales
-    'estaciones',
-    'eventos',
-    'usuarios',
+    'apps.estaciones.apps.EstacionesConfig',
+    'apps.eventos.apps.EventosConfig',
+    'apps.usuarios.apps.UsuariosConfig',
 ]
 
 MIDDLEWARE = [

@@ -1,5 +1,5 @@
 from django.urls import path
-from usuarios.views import login_view, registro_view
+from apps.usuarios.controllers import login_view, registro_view
 from .controllers import (
     EstacionListCreateView,
     EstacionDetailView,

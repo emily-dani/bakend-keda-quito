@@ -5,7 +5,7 @@ import django
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
 
-from estaciones.models import Estacion, Unidad
+from apps.estaciones.models import Estacion, Unidad
 
 
 def interpolar(p1, p2, t):
